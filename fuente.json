@@ -22,19 +22,19 @@
       ],
       "versions": [
         {
-          "version": "1.0.11",
-          "buildVersion": "11",
+          "version": "1.0.15",
+          "buildVersion": "15",
           "date": "2026-12-25",
-          "localizedDescription": "iPhone solo de alarmas: «¿va a sonar?», aviso de la noche, widget y Live Activity con «Parar». Aspecto del reloj.",
+          "localizedDescription": "Sonar o vibrar: el iPhone ve y crea las alarmas del reloj, y avisa de si mañana suena (iPhone) o vibra (reloj).",
           "downloadURL": "https://hromabarr.github.io/dawntap-web/DawnTap.ipa",
-          "size": 2657437,
+          "size": 2895174,
           "minOSVersion": "26.0"
         }
       ],
-      "version": "1.0.11",
+      "version": "1.0.15",
       "versionDate": "2026-12-25",
       "downloadURL": "https://hromabarr.github.io/dawntap-web/DawnTap.ipa",
-      "size": 2657437,
+      "size": 2895174,
       "appPermissions": {}
     }
   ],

@@ -157,7 +157,7 @@
     <div class="grid" style="margin-top:14px">
       <div class="card"><h3>Si pulsas «Detener» dormido</h3><p class="muted">watchOS siempre muestra un botón Detener que ninguna app puede quitar. DawnTap deja programadas vibraciones de respaldo durante la media hora siguiente, que solo se cancelan al completar los pasos.</p></div>
       <div class="card"><h3>Salida de emergencia</h3><p class="muted">Mantener pulsado el escudo de la pantalla de la alarma durante 8 segundos la apaga sin caminar. Queda anotado en el registro.</p></div>
-      <div class="card"><h3>En el iPhone: ¿va a sonar?</h3><p class="muted">La app del iPhone es solo de alarmas. Arriba te dice si la próxima va a sonar, cuándo y cuánto falta, o por qué no va a sonar con un botón para arreglarlo. Cada noche (22:00 por defecto) te avisa: «Mañana suena a las 7:00» o «Mañana no suena ninguna alarma».</p></div>
+      <div class="card"><h3>En el iPhone: ¿suena o vibra?</h3><p class="muted">La app del iPhone es solo de alarmas, de dos tipos: las que <b>suenan</b> en el iPhone y las que <b>vibran</b> en el reloj (se crean también desde el iPhone y se mandan al reloj). Arriba te dice si la próxima va a sonar o a vibrar, cuándo y cuánto falta, o por qué no lo hará. Cada noche (22:00 por defecto) te avisa: «Mañana vibra a las 6:30 en el reloj», «Mañana suena a las 7:00 en el iPhone» o «Mañana no tienes ninguna alarma».</p></div>
       <div class="card"><h3>Isla Dinámica</h3><p class="muted">Una alarma pospuesta se ve en la Isla y en la pantalla bloqueada con su cuenta atrás y un botón «Parar» que no abre la app. Tocar el resto de la Isla sí abre DawnTap: eso lo decide iOS.</p></div>
     </div>
   </div>
@@ -176,10 +176,10 @@
     </div>
     <h2 style="margin-top:32px">iPhone</h2>
     <div class="shots">
-      <figure class="shot phone"><img src="capturas/iphone-inicio.png" alt="Inicio: va a sonar" loading="lazy"><figcaption>Si va a sonar, cuándo y cuánto falta</figcaption></figure>
-      <figure class="shot phone"><img src="capturas/iphone-sin-permiso.png" alt="Inicio: no va a sonar" loading="lazy"><figcaption>Y si no va a sonar, por qué</figcaption></figure>
-      <figure class="shot phone"><img src="capturas/iphone-nueva.png" alt="Nueva alarma" loading="lazy"><figcaption>Nueva alarma</figcaption></figure>
-      <figure class="shot phone"><img src="capturas/iphone-ajustes.png" alt="Ajustes" loading="lazy"><figcaption>Aviso de la noche y permisos</figcaption></figure>
+      <figure class="shot phone"><img src="capturas/iphone-inicio.png" alt="Inicio: va a vibrar" loading="lazy"><figcaption>Si va a sonar o a vibrar, cuándo y cuánto falta</figcaption></figure>
+      <figure class="shot phone"><img src="capturas/iphone-vibra.png" alt="Alarma que vibra" loading="lazy"><figcaption>Alarma que vibra: se manda al reloj</figcaption></figure>
+      <figure class="shot phone"><img src="capturas/iphone-nueva.png" alt="Alarma que suena" loading="lazy"><figcaption>Alarma que suena en el iPhone</figcaption></figure>
+      <figure class="shot phone"><img src="capturas/iphone-ajustes.png" alt="Ajustes" loading="lazy"><figcaption>Aviso de la noche, permisos y reloj</figcaption></figure>
     </div>
     <p class="note">Capturas reales del simulador, con datos de ejemplo. En el simulador nadie puede conceder el permiso de alarmas: la primera, la segunda y la cuarta lo simulan; la otra enseña la pantalla real sin permiso.</p>
   </div>
@@ -236,11 +236,11 @@
     <table>
       <thead><tr><th>Qué</th><th>Estado</th></tr></thead>
       <tbody>
-        <tr><td>La app del iPhone (solo alarmas) compila y pasan sus 50 tests</td><td><span class="tag ok">Comprobado en CI</span></td></tr>
+        <tr><td>La app del iPhone (solo alarmas) compila y pasan sus 53 tests</td><td><span class="tag ok">Comprobado en CI</span></td></tr>
         <tr><td>La app del reloj compila y va dentro del .ipa</td><td><span class="tag ok">Comprobado en CI</span></td></tr>
         <tr><td>Lógica de pasos, filtro de la cama, 30 min, planificación y «¿va a sonar?» (47 tests)</td><td><span class="tag ok">Comprobado en CI</span></td></tr>
         <tr><td>Desarme por QR en el iPhone</td><td><span class="tag ok">Probado en CRONO</span></td></tr>
-        <tr><td>Aviso de la noche y cuenta atrás en la Isla</td><td><span class="tag wait">Por probar</span></td></tr>
+        <tr><td>Aviso de la noche, cuenta atrás en la Isla y enlace iPhone ↔ reloj</td><td><span class="tag wait">Por probar</span></td></tr>
         <tr><td>FlareStore instala la app del reloj</td><td><span class="tag wait">Por probar</span></td></tr>
         <tr><td>Vibra a su hora con la pantalla apagada</td><td><span class="tag wait">Por probar</span></td></tr>
         <tr><td>Cuenta pasos con la muñeca bajada durante la alarma</td><td><span class="tag wait">Por probar</span></td></tr>
@@ -320,8 +320,9 @@
     { id: 'seguidos', t: 'Días seguidos', how: 'Deja una alarma de laborables y no toques nada salvo completar los pasos cada mañana.', ok: 'Se rearma sola cada día.' },
     { id: 'treinta', t: 'Caduca a los 30 minutos', how: 'Deja sonar una prueba sin caminar ni pulsar nada (ten el reloj a mano).', ok: 'A los 30 minutos para y el registro dice «missionExpired».' },
     { id: 'emergencia', t: 'Salida de emergencia', how: 'Mientras vibra, mantén pulsado el escudo pequeño de la pantalla 8 segundos.', ok: 'Se apaga y lo indica como salida de emergencia.' },
-    { id: 'iphone-sonar', t: 'iPhone: ¿va a sonar?', how: 'En el iPhone, abre DawnTap, da permiso de alarmas y notificaciones y pon una alarma para dentro de 5 minutos.', ok: 'Arriba dice «Va a sonar» con la hora y la cuenta atrás, y suena a su hora.' },
-    { id: 'iphone-aviso', t: 'iPhone: aviso de la noche', how: 'Ajustes → Hora del aviso: ponla 2 minutos más tarde. Espera.', ok: 'Llega «Hoy/Mañana suena a las…» con la alarma correcta (o «no suena ninguna»).' },
+    { id: 'iphone-sonar', t: 'iPhone: ¿va a sonar?', how: 'En el iPhone, abre DawnTap, da permiso de alarmas y notificaciones y pon una alarma «Que suene» para dentro de 5 minutos.', ok: 'Arriba dice «Va a sonar · iPhone» con la hora y la cuenta atrás, y suena a su hora.' },
+    { id: 'iphone-vibra', t: 'iPhone → reloj: alarma que vibra', how: 'En el iPhone, «+» → «Que vibre · Apple Watch», ponla para dentro de 10 minutos. Abre DawnTap en el reloj.', ok: 'Aparece en el reloj y armada; en el iPhone pasa de «Enviando al reloj…» a «Armada en el reloj» y arriba dice «Va a vibrar · Apple Watch».' },
+    { id: 'iphone-aviso', t: 'iPhone: aviso de la noche', how: 'Ajustes → Hora del aviso: ponla 2 minutos más tarde. Espera.', ok: 'Llega «Mañana suena… en el iPhone» o «Mañana vibra… en el reloj» con la alarma correcta (o «no tienes ninguna»).' },
     { id: 'iphone-isla', t: 'iPhone: Posponer y la Isla', how: 'Cuando suene una alarma con Posponer, pulsa Posponer. Mira la Isla Dinámica y la pantalla bloqueada; luego pulsa «Parar» en la Isla (mantén pulsada la Isla para ampliarla).', ok: 'Se ve la cuenta atrás de 9 min (no 00:00) y «Parar» la apaga sin abrir la app.' },
     { id: 'bateria', t: 'Batería', how: 'Anota la batería del reloj al acostarte y al levantarte en una noche con alarma.', ok: 'Consumo similar a una noche normal.' }
   ];
