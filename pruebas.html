@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DawnTap · Pruebas de la beta</title>
+<meta name="description" content="DawnTap: la alarma del Apple Watch que solo vibra y se apaga cuando te levantas y caminas. Despierta tú. No los demás.">
+<!-- Versión de pruebas: que no la indexen los buscadores todavía. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#151515">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root {
+    --night: #151515;
+    --night-2: #1f1f1f;
+    --night-3: #2a2a2a;
+    --sun: #FFD52A;
+    --paper: #F8F5EE;
+    --muted: rgba(248, 245, 238, .64);
+    --line: rgba(248, 245, 238, .12);
+    --ok: #7ee2a8;
+    --bad: #ff8a7a;
+    --radius: 18px;
+    --max: 1040px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--night);
+    color: var(--paper);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  }
+  a { color: var(--sun); }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 16px; }
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.01em; }
+  h2 { font-size: clamp(26px, 5vw, 36px); }
+  h3 { font-size: 19px; }
+  p { margin: 0 0 1em; }
+  .muted { color: var(--muted); }
+  .kicker { color: var(--sun); font-weight: 600; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 10px; }
+
+  /* Cabecera */
+  .hero { padding: 48px 0 56px; text-align: center; }
+  .hero img.icon { width: 112px; height: 112px; border-radius: 26px; margin: 0 auto 22px; box-shadow: 0 10px 40px rgba(255, 213, 42, .18); }
+  .hero h1 { font-size: clamp(42px, 10vw, 72px); font-weight: 800; }
+  .hero .slogan { font-size: clamp(20px, 4.5vw, 28px); color: var(--sun); font-weight: 600; margin-bottom: 4px; }
+  .hero .slogan-en { color: var(--muted); margin-bottom: 24px; }
+  .badge { display: inline-flex; gap: 8px; align-items: center; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; color: var(--muted); }
+  .badge b { color: var(--paper); font-weight: 600; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 28px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 700; text-decoration: none; border: 0; font-size: 16px; cursor: pointer; }
+  .btn-sun { background: var(--sun); color: var(--night); }
+  .btn-ghost { background: transparent; color: var(--paper); border: 1px solid var(--line); }
+  .btn:active { transform: scale(.98); }
+
+  /* Tarjetas */
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: var(--night-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* Pasos */
+  .steps { counter-reset: s; display: grid; gap: 12px; padding: 0; margin: 0; list-style: none; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; background: var(--night-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+  .steps li::before { content: counter(s); width: 40px; height: 40px; border-radius: 50%; background: var(--sun); color: var(--night); font-weight: 800; display: grid; place-items: center; }
+  .steps li p { margin: 0; }
+  .steps li strong { display: block; margin-bottom: 2px; }
+
+  /* Capturas */
+  .shots { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; -webkit-overflow-scrolling: touch; }
+  .shot { flex: 0 0 auto; scroll-snap-align: start; text-align: center; }
+  .shot img { border-radius: 28px; border: 1px solid var(--line); background: #000; }
+  .shot.watch img { width: 180px; border-radius: 44px; }
+  .shot.phone img { width: 210px; }
+  .shot figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; max-width: 210px; }
+  .note { font-size: 14px; color: var(--muted); border-left: 3px solid var(--sun); padding-left: 12px; margin-top: 16px; }
+
+  /* Instalación */
+  .install { display: grid; gap: 14px; }
+  .field { display: flex; gap: 8px; align-items: stretch; margin-top: 10px; }
+  .field code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; background: var(--night); border: 1px solid var(--line); border-radius: 12px; padding: 12px; font-size: 14px; }
+  .field .btn { min-height: 44px; padding: 0 16px; }
+  .version { font-size: 14px; color: var(--muted); }
+
+  /* Pruebas */
+  .tests { display: grid; gap: 10px; }
+  .test { background: var(--night-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+  .test h3 { margin-bottom: 4px; }
+  .test .how { font-size: 15px; color: var(--muted); margin-bottom: 12px; }
+  .test .expect { font-size: 15px; margin-bottom: 12px; }
+  .test .expect b { color: var(--sun); }
+  .choices { display: flex; gap: 8px; flex-wrap: wrap; }
+  .choices button { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--night); color: var(--paper); font-size: 15px; cursor: pointer; }
+  .choices button[aria-pressed="true"][data-v="ok"] { background: var(--ok); color: var(--night); border-color: var(--ok); }
+  .choices button[aria-pressed="true"][data-v="ko"] { background: var(--bad); color: var(--night); border-color: var(--bad); }
+  .choices button[aria-pressed="true"][data-v="na"] { background: var(--night-3); border-color: var(--paper); }
+  .test textarea { width: 100%; margin-top: 10px; min-height: 44px; background: var(--night); color: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 10px; font: inherit; font-size: 15px; resize: vertical; }
+  .progress { position: sticky; top: 0; z-index: 5; background: rgba(21, 21, 21, .92); backdrop-filter: blur(8px); padding: 12px 0; border-bottom: 1px solid var(--line); margin-bottom: 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .bar { flex: 1; min-width: 120px; height: 8px; border-radius: 99px; background: var(--night-3); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--sun); transition: width .3s; }
+
+  /* Estado */
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 6px; padding: 2px 7px; white-space: nowrap; }
+  .tag.ok { background: var(--ok); color: var(--night); }
+  .tag.wait { background: var(--sun); color: var(--night); }
+  .tag.no { background: var(--night-3); color: var(--paper); }
+
+  footer { padding: 40px 0 60px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); text-align: center; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(120%); background: var(--sun); color: var(--night); font-weight: 700; padding: 12px 18px; border-radius: 999px; transition: transform .25s; z-index: 10; }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<p class="wrap" style="padding-top:18px;margin:0"><a href="./">← Volver a DawnTap</a></p>
+<header class="hero wrap">
+  <img class="icon" src="icono.png" alt="Icono de DawnTap: sol amarillo sobre escalones">
+  <h1>DawnTap</h1>
+  <p class="slogan">Despierta tú. No los demás.</p>
+  <p class="slogan-en">Wake yourself, not everyone else.</p>
+  <span class="badge">Versión de pruebas <b id="ver">—</b></span>
+  <div class="cta">
+    <a class="btn btn-sun" href="#instalar">Descargar para probar</a>
+    <a class="btn btn-ghost" href="#pruebas">Hacer las pruebas</a>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">El problema</p>
+    <h2>Las alarmas se apagan dormido. Y suenan para todos.</h2>
+    <div class="grid">
+      <div class="card"><h3>Las apagas sin enterarte</h3><p class="muted">Pospones o detienes la alarma medio dormido y al rato no recuerdas haberlo hecho.</p></div>
+      <div class="card"><h3>El sonido despierta a los demás</h3><p class="muted">Tu pareja, tus compañeros de piso, tus hijos: con horarios distintos, tu alarma es su alarma.</p></div>
+      <div class="card"><h3>Para quién es</h3><p class="muted">Sueño profundo, turnos, parejas con horarios distintos, estudiantes en pisos compartidos y cualquiera que necesite despertarse sin ruido.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Cómo funciona</p>
+    <h2>Solo vibra. Y solo para si caminas.</h2>
+    <ol class="steps">
+      <li><p><strong>Configura la alarma en el reloj</strong>Hora, días y pasos que tendrás que dar (50 por defecto).</p></li>
+      <li><p><strong>Duerme con el Apple Watch puesto</strong>Sin sonido, ni en el reloj ni en el iPhone.</p></li>
+      <li><p><strong>A la hora, el reloj vibra</strong>Con la pantalla apagada y sin depender del iPhone. Si no te mueves, la vibración se intensifica.</p></li>
+      <li><p><strong>Levántate y camina</strong>El reloj cuenta tus pasos desde que empezó a sonar. Girarte o mover la muñeca en la cama no cuenta.</p></li>
+      <li><p><strong>Al completar los pasos, se apaga sola</strong>No hay un botón para saltarse la misión. Como mucho dura 30 minutos.</p></li>
+    </ol>
+    <div class="grid" style="margin-top:14px">
+      <div class="card"><h3>Si pulsas «Detener» dormido</h3><p class="muted">watchOS siempre muestra un botón Detener que ninguna app puede quitar. DawnTap deja programadas vibraciones de respaldo durante la media hora siguiente, que solo se cancelan al completar los pasos.</p></div>
+      <div class="card"><h3>Salida de emergencia</h3><p class="muted">Mantener pulsado el escudo de la pantalla de la alarma durante 8 segundos la apaga sin caminar. Queda anotado en el registro.</p></div>
+      <div class="card"><h3>En el iPhone: ¿suena o vibra?</h3><p class="muted">La app del iPhone es solo de alarmas, de dos tipos: las que <b>suenan</b> en el iPhone y las que <b>vibran</b> en el reloj (se crean también desde el iPhone y se mandan al reloj). Arriba te dice si la próxima va a sonar o a vibrar, cuándo y cuánto falta, o por qué no lo hará. Cada noche (22:00 por defecto) te avisa: «Mañana vibra a las 6:30 en el reloj», «Mañana suena a las 7:00 en el iPhone» o «Mañana no tienes ninguna alarma».</p></div>
+      <div class="card"><h3>Isla Dinámica</h3><p class="muted">Una alarma pospuesta se ve en la Isla y en la pantalla bloqueada con su cuenta atrás y un botón «Parar» que no abre la app. Tocar el resto de la Isla sí abre DawnTap: eso lo decide iOS.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Capturas</p>
+    <h2>Apple Watch</h2>
+    <div class="shots">
+      <figure class="shot watch"><img src="capturas/reloj-home.png" alt="Inicio: próxima alarma y estado" loading="lazy"><figcaption>Próxima alarma y si está armada de verdad</figcaption></figure>
+      <figure class="shot watch"><img src="capturas/reloj-ringing.png" alt="Misión: anillo de pasos" loading="lazy"><figcaption>La misión: el anillo se llena caminando</figcaption></figure>
+      <figure class="shot watch"><img src="capturas/reloj-completed.png" alt="Misión completada" loading="lazy"><figcaption>Misión cumplida: se apaga sola</figcaption></figure>
+      <figure class="shot watch"><img src="capturas/reloj-editor.png" alt="Editor de alarma" loading="lazy"><figcaption>Hora, pasos y días</figcaption></figure>
+      <figure class="shot watch"><img src="capturas/reloj-settings.png" alt="Ajustes y pruebas" loading="lazy"><figcaption>Permisos, alarma de prueba y registro</figcaption></figure>
+    </div>
+    <h2 style="margin-top:32px">iPhone</h2>
+    <div class="shots">
+      <figure class="shot phone"><img src="capturas/iphone-inicio.png" alt="Inicio: va a vibrar" loading="lazy"><figcaption>Si va a sonar o a vibrar, cuándo y cuánto falta</figcaption></figure>
+      <figure class="shot phone"><img src="capturas/iphone-vibra.png" alt="Alarma que vibra" loading="lazy"><figcaption>Alarma que vibra: se manda al reloj</figcaption></figure>
+      <figure class="shot phone"><img src="capturas/iphone-nueva.png" alt="Alarma que suena" loading="lazy"><figcaption>Alarma que suena en el iPhone</figcaption></figure>
+      <figure class="shot phone"><img src="capturas/iphone-ajustes.png" alt="Ajustes" loading="lazy"><figcaption>Aviso de la noche, permisos y reloj</figcaption></figure>
+    </div>
+    <p class="note">Capturas reales del simulador, con datos de ejemplo. En el simulador nadie puede conceder el permiso de alarmas: la primera, la segunda y la cuarta lo simulan; la otra enseña la pantalla real sin permiso.</p>
+  </div>
+</section>
+
+<section id="instalar">
+  <div class="wrap">
+    <p class="kicker">Instalación</p>
+    <h2>Instalar la versión de pruebas</h2>
+    <p class="version" id="verline">Cargando versión…</p>
+    <div class="install">
+      <div class="card">
+        <h3>Opción A · Fuente de FlareStore (recomendada)</h3>
+        <p class="muted">En FlareStore, añade esta fuente. Así recibirás las nuevas versiones de pruebas.</p>
+        <div class="field"><code id="src"></code><button class="btn btn-sun" data-copy="src">Copiar</button></div>
+      </div>
+      <div class="card">
+        <h3>Opción B · Descargar el .ipa</h3>
+        <p class="muted">Descárgalo en el iPhone y ábrelo con FlareStore («Compartir → FlareStore»), o impórtalo desde la propia app.</p>
+        <div class="field"><code id="ipa"></code><button class="btn btn-sun" data-copy="ipa">Copiar</button></div>
+        <p style="margin-top:12px"><a class="btn btn-ghost" id="ipalink" href="DawnTap.ipa" download>Descargar DawnTap.ipa</a></p>
+      </div>
+      <div class="card">
+        <h3>Requisitos</h3>
+        <p class="muted">iPhone con iOS 26 y Apple Watch con watchOS 26 emparejado. El .ipa va sin firmar: FlareStore lo firma con tu certificado. DawnTap se puede tener instalada a la vez que CRONO.</p>
+      </div>
+      <div class="card">
+        <h3>El Apple Watch, con cautela</h3>
+        <p class="muted">La app del reloj va dentro del .ipa. Con el certificado de iPhone es posible que el reloj no la acepte: el plan «iPhone + Apple Watch» de FlareStore registra el reloj, pero aún no sabemos si firma apps de reloj incluidas. <strong>Prueba primero con lo que tienes</strong> (prueba 1) antes de comprar nada.</p>
+        <p class="muted">Conviene actualizar el reloj a watchOS 26.6.1 o posterior: en 26.5 hubo un fallo al instalar apps de reloj con certificados de este tipo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pruebas">
+  <div class="wrap">
+    <p class="kicker">Pruebas en el reloj</p>
+    <h2>¿Funciona de verdad?</h2>
+    <p class="muted">Compilar y pasar los tests automáticos no basta: esto solo lo dice un Apple Watch real. Marca cada prueba al hacerla; se guarda en este móvil. Al terminar, pulsa «Copiar resultados» y envíalos. El <b>Registro</b> de la app (Ajustes y pruebas → Registro) dice qué pasó en cada una.</p>
+    <div class="progress">
+      <div class="bar"><i id="bar"></i></div>
+      <span id="count" class="muted">0 de 0</span>
+      <button class="btn btn-sun" id="copyResults">Copiar resultados</button>
+    </div>
+    <div class="tests" id="tests"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Estado</p>
+    <h2>Qué está comprobado y qué no</h2>
+    <table>
+      <thead><tr><th>Qué</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr><td>La app del iPhone (solo alarmas) compila y pasan sus 53 tests</td><td><span class="tag ok">Comprobado en CI</span></td></tr>
+        <tr><td>La app del reloj compila y va dentro del .ipa</td><td><span class="tag ok">Comprobado en CI</span></td></tr>
+        <tr><td>Lógica de pasos, filtro de la cama, 30 min, planificación y «¿va a sonar?» (47 tests)</td><td><span class="tag ok">Comprobado en CI</span></td></tr>
+        <tr><td>Desarme por QR en el iPhone</td><td><span class="tag ok">Probado en CRONO</span></td></tr>
+        <tr><td>Aviso de la noche, cuenta atrás en la Isla y enlace iPhone ↔ reloj</td><td><span class="tag wait">Por probar</span></td></tr>
+        <tr><td>FlareStore instala la app del reloj</td><td><span class="tag wait">Por probar</span></td></tr>
+        <tr><td>Vibra a su hora con la pantalla apagada</td><td><span class="tag wait">Por probar</span></td></tr>
+        <tr><td>Cuenta pasos con la muñeca bajada durante la alarma</td><td><span class="tag wait">Por probar</span></td></tr>
+        <tr><td>Se apaga sola al completar los pasos</td><td><span class="tag wait">Por probar</span></td></tr>
+        <tr><td>Avisos de respaldo tras «Detener»</td><td><span class="tag wait">Por probar</span></td></tr>
+        <tr><td>Publicación en la App Store</td><td><span class="tag no">Más adelante</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>DawnTap · Prototipo en pruebas · Xilgar</p>
+    <p>No usa API privadas ni trucos: solo las herramientas públicas de Apple para Apple Watch.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var base = new URL('.', location.href).href;
+  var src = base + 'fuente.json';
+  var ipa = base + 'DawnTap.ipa';
+  document.getElementById('src').textContent = src;
+  document.getElementById('ipa').textContent = ipa;
+
+  function toast(text) {
+    var t = document.getElementById('toast');
+    t.textContent = text;
+    t.classList.add('show');
+    setTimeout(function () { t.classList.remove('show'); }, 1800);
+  }
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { toast('Copiado'); }, function () { fallback(text); });
+    }
+    fallback(text);
+  }
+  function fallback(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast('Copiado'); } catch (e) { toast('No se pudo copiar'); }
+    ta.remove();
+  }
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () { copy(document.getElementById(b.dataset.copy).textContent); });
+  });
+
+  // Versión, desde la misma fuente que lee FlareStore.
+  fetch(src, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+    var app = j.apps && j.apps[0];
+    var v = app && app.versions && app.versions[0];
+    if (!v) throw new Error();
+    document.getElementById('ver').textContent = v.version;
+    var mb = (v.size / 1048576).toFixed(1).replace('.', ',');
+    var fecha = new Date(v.date).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+    document.getElementById('verline').textContent = 'Versión ' + v.version + ' · ' + fecha + ' · ' + mb + ' MB';
+  }).catch(function () {
+    document.getElementById('verline').textContent = 'Versión de pruebas';
+  });
+
+  // Pruebas físicas.
+  var TESTS = [
+    { id: 'instala', t: 'La app del reloj se instala', how: 'Instala DawnTap en el iPhone con FlareStore. Luego, en la app Watch del iPhone → Mis apps, busca DawnTap e instálala en el reloj (o mira si aparece sola).', ok: 'DawnTap aparece y se abre en el reloj.' },
+    { id: 'permisos', t: 'Permisos', how: 'En el reloj: DawnTap → Ajustes y pruebas → Pedir permisos. Acepta Movimiento y Avisos.', ok: 'Movimiento: Sí · Avisos: Sí.' },
+    { id: 'prueba2min', t: 'Alarma de prueba en 2 minutos', how: 'Ajustes y pruebas → «Alarma de prueba en 2 min». Vuelve al inicio: debe decir «Armada en el reloj». Baja la muñeca y espera sin tocar nada.', ok: 'A su hora vibra con la pantalla apagada.' },
+    { id: 'silencio', t: 'Sin sonido', how: 'Repite la prueba de 2 minutos con el reloj en modo silencio y otra vez sin él. Escucha el reloj y el iPhone.', ok: 'Solo vibración; ningún dispositivo suena.' },
+    { id: 'pasos', t: 'Cuenta pasos y se apaga sola', how: 'Cuando vibre, camina por casa con la muñeca natural (sin mirar el reloj). La prueba pide 20 pasos.', ok: 'Deja de vibrar sola al llegar (o baja a un toque por minuto hasta que miras el reloj).' },
+    { id: 'cama', t: 'La cama no cuenta', how: 'Repite la prueba tumbado: gírate, mueve el brazo, rasca, sin levantarte, durante 2-3 minutos.', ok: 'Los pasos no avanzan (o casi nada) y sigue vibrando.' },
+    { id: 'detener', t: 'Pulsar «Detener» dormido', how: 'Cuando vibre y salga el aviso del sistema, pulsa Detener sin caminar. Espera unos minutos.', ok: 'Siguen llegando vibraciones de respaldo; al abrir DawnTap, la misión continúa.' },
+    { id: 'iphone', t: 'Sin el iPhone', how: 'Arma una prueba, apaga el Bluetooth del iPhone (o déjalo en otra habitación) y espera.', ok: 'Suena igual: no depende del iPhone.' },
+    { id: 'sueno', t: 'Modo Sueño / Concentración', how: 'Activa el modo Sueño y haz una prueba de 2 minutos.', ok: 'Vibra igualmente.' },
+    { id: 'cerrada', t: 'Con la app cerrada', how: 'Arma una prueba y cierra DawnTap del todo (desliza la app hacia arriba en el selector de apps).', ok: 'Vibra igualmente a su hora.' },
+    { id: 'manana', t: 'Una mañana de verdad', how: 'Pon una alarma real para mañana con 50 pasos. Duerme con el reloj puesto.', ok: 'Te despierta sin despertar a nadie, y te obliga a levantarte.' },
+    { id: 'seguidos', t: 'Días seguidos', how: 'Deja una alarma de laborables y no toques nada salvo completar los pasos cada mañana.', ok: 'Se rearma sola cada día.' },
+    { id: 'treinta', t: 'Caduca a los 30 minutos', how: 'Deja sonar una prueba sin caminar ni pulsar nada (ten el reloj a mano).', ok: 'A los 30 minutos para y el registro dice «missionExpired».' },
+    { id: 'emergencia', t: 'Salida de emergencia', how: 'Mientras vibra, mantén pulsado el escudo pequeño de la pantalla 8 segundos.', ok: 'Se apaga y lo indica como salida de emergencia.' },
+    { id: 'iphone-sonar', t: 'iPhone: ¿va a sonar?', how: 'En el iPhone, abre DawnTap, da permiso de alarmas y notificaciones y pon una alarma «Que suene» para dentro de 5 minutos.', ok: 'Arriba dice «Va a sonar · iPhone» con la hora y la cuenta atrás, y suena a su hora.' },
+    { id: 'iphone-vibra', t: 'iPhone → reloj: alarma que vibra', how: 'En el iPhone, «+» → «Que vibre · Apple Watch», ponla para dentro de 10 minutos. Abre DawnTap en el reloj.', ok: 'Aparece en el reloj y armada; en el iPhone pasa de «Enviando al reloj…» a «Armada en el reloj» y arriba dice «Va a vibrar · Apple Watch».' },
+    { id: 'iphone-aviso', t: 'iPhone: aviso de la noche', how: 'Ajustes → Hora del aviso: ponla 2 minutos más tarde. Espera.', ok: 'Llega «Mañana suena… en el iPhone» o «Mañana vibra… en el reloj» con la alarma correcta (o «no tienes ninguna»).' },
+    { id: 'iphone-isla', t: 'iPhone: Posponer y la Isla', how: 'Cuando suene una alarma con Posponer, pulsa Posponer. Mira la Isla Dinámica y la pantalla bloqueada; luego pulsa «Parar» en la Isla (mantén pulsada la Isla para ampliarla).', ok: 'Se ve la cuenta atrás de 9 min (no 00:00) y «Parar» la apaga sin abrir la app.' },
+    { id: 'bateria', t: 'Batería', how: 'Anota la batería del reloj al acostarte y al levantarte en una noche con alarma.', ok: 'Consumo similar a una noche normal.' }
+  ];
+  var KEY = 'dawntap.pruebas.v1';
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  var list = document.getElementById('tests');
+  TESTS.forEach(function (test, i) {
+    var s = state[test.id] || {};
+    var el = document.createElement('article');
+    el.className = 'test';
+    el.innerHTML =
+      '<h3>' + (i + 1) + '. ' + test.t + '</h3>' +
+      '<p class="how">' + test.how + '</p>' +
+      '<p class="expect"><b>Esperado:</b> ' + test.ok + '</p>' +
+      '<div class="choices" role="group" aria-label="Resultado">' +
+        '<button type="button" data-v="ok">✓ Funciona</button>' +
+        '<button type="button" data-v="ko">✗ Falla</button>' +
+        '<button type="button" data-v="na">No probado</button>' +
+      '</div>' +
+      '<textarea placeholder="Notas: qué pasó, qué dice el Registro…"></textarea>';
+    var buttons = el.querySelectorAll('button');
+    function paint() {
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', String((state[test.id] || {}).v === b.dataset.v)); });
+    }
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        state[test.id] = state[test.id] || {};
+        state[test.id].v = state[test.id].v === b.dataset.v ? undefined : b.dataset.v;
+        save(); paint(); progress();
+      });
+    });
+    var ta = el.querySelector('textarea');
+    ta.value = s.n || '';
+    ta.addEventListener('input', function () {
+      state[test.id] = state[test.id] || {};
+      state[test.id].n = ta.value; save();
+    });
+    paint();
+    list.appendChild(el);
+  });
+
+  function progress() {
+    var done = TESTS.filter(function (t) { var v = (state[t.id] || {}).v; return v === 'ok' || v === 'ko'; }).length;
+    document.getElementById('count').textContent = done + ' de ' + TESTS.length;
+    document.getElementById('bar').style.width = (done / TESTS.length * 100) + '%';
+  }
+  progress();
+
+  document.getElementById('copyResults').addEventListener('click', function () {
+    var label = { ok: '✓', ko: '✗', na: '–' };
+    var lines = ['Pruebas DawnTap ' + (document.getElementById('ver').textContent || ''), ''];
+    TESTS.forEach(function (t, i) {
+      var s = state[t.id] || {};
+      lines.push((i + 1) + '. ' + (label[s.v] || '·') + ' ' + t.t + (s.n ? ' — ' + s.n.replace(/\s+/g, ' ') : ''));
+    });
+    copy(lines.join('\n'));
+  });
+})();
+</script>
+</body>
+</html>
