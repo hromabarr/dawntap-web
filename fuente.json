@@ -1,0 +1,41 @@
+{
+  "name": "DawnTap (pruebas)",
+  "identifier": "com.xilgar.dawntap.source",
+  "sourceURL": "https://hromabarr.github.io/dawntap-web/fuente.json",
+  "iconURL": "https://hromabarr.github.io/dawntap-web/icono.png",
+  "website": "https://hromabarr.github.io/dawntap-web/",
+  "tintColor": "#FFD52A",
+  "apps": [
+    {
+      "name": "DawnTap",
+      "bundleIdentifier": "com.xilgar.dawntap",
+      "developerName": "Xilgar",
+      "subtitle": "Despierta tú. No los demás.",
+      "localizedDescription": "Alarma silenciosa para Apple Watch: solo vibra y se apaga caminando. Versión de pruebas.",
+      "iconURL": "https://hromabarr.github.io/dawntap-web/icono.png",
+      "tintColor": "#FFD52A",
+      "category": "utilities",
+      "screenshotURLs": [
+        "https://hromabarr.github.io/dawntap-web/capturas/reloj-ringing.png",
+        "https://hromabarr.github.io/dawntap-web/capturas/reloj-home.png"
+      ],
+      "versions": [
+        {
+          "version": "1.0.7",
+          "buildVersion": "7",
+          "date": "2026-12-25",
+          "localizedDescription": "Primera build de pruebas con la app del reloj.",
+          "downloadURL": "https://hromabarr.github.io/dawntap-web/DawnTap.ipa",
+          "size": 3271029,
+          "minOSVersion": "26.0"
+        }
+      ],
+      "version": "1.0.7",
+      "versionDate": "2026-12-25",
+      "downloadURL": "https://hromabarr.github.io/dawntap-web/DawnTap.ipa",
+      "size": 3271029,
+      "appPermissions": {}
+    }
+  ],
+  "news": []
+}
