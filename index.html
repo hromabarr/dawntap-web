@@ -195,23 +195,25 @@
   details[open] summary::after { transform: rotate(45deg); }
   details p { color: #cfc9bd; max-width: 44em; padding-bottom: 24px; margin: 0; }
 
-  /* Instalar */
-  .install { background: var(--sun); color: var(--night); }
-  .install h2 { font-size: clamp(48px, 8vw, 120px); font-stretch: 75%; max-width: none; line-height: .92; }
-  .install ol { list-style: none; padding: 0; margin: clamp(36px, 5vw, 56px) 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; counter-reset: i; }
-  .install li { counter-increment: i; border-top: 2px solid var(--night); padding-top: 18px; min-width: 0; }
-  .install li::before { content: counter(i); font-family: var(--head); font-weight: 900; font-stretch: 112.5%; font-size: 40px; line-height: 1; display: block; margin-bottom: 12px; }
-  .install li p { margin: 0 0 14px; }
-  .src { display: flex; align-items: stretch; background: var(--night); border-radius: 10px; overflow: hidden; }
-  .src code { flex: 1; min-width: 0; color: var(--paper); font-size: 13px; padding: 12px; white-space: nowrap; overflow-x: auto; }
-  .src button { border: 0; background: #2c2c2c; color: var(--sun); font-family: inherit; font-weight: 700; font-size: 15px; padding: 0 16px; cursor: pointer; }
-  .install .btn.dark { background: var(--night); color: var(--sun); }
-  .install .small { font-size: 15px; margin-top: 40px; max-width: 46em; }
-  .install a { color: var(--night); }
-  @media (max-width: 860px) { .install ol { grid-template-columns: 1fr; } }
+  /* Descarga: el amanecer del final */
+  .dawn { position: relative; overflow: hidden; text-align: center; padding: clamp(120px, 14vw, 170px) 0 clamp(110px, 12vw, 150px); }
+  .dawn .sunrise { position: absolute; left: 50%; bottom: -60vmax; width: 120vmax; height: 120vmax; margin-left: -60vmax; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, rgba(255,213,42,.75) 0%, rgba(255,160,40,.35) 25%, rgba(255,122,61,.12) 42%, transparent 62%); will-change: transform; }
+  .dawn .w { position: relative; z-index: 1; }
+  .dawn .icon { width: 120px; height: 120px; border-radius: 28px; margin: 0 auto 30px; box-shadow: 0 30px 80px -10px rgba(255,213,42,.5); }
+  .dawn h2 { font-size: clamp(50px, 9vw, 116px); font-stretch: 75%; line-height: .92; max-width: none; }
+  .dawn h2 span { color: var(--sun); }
+  .dawn .lead { color: #d6d1c6; font-size: clamp(18px, 2.2vw, 22px); margin: 26px auto 0; }
+  .badge { display: inline-flex; gap: 8px; align-items: center; border-radius: 999px; padding: 4px 12px; font-size: 14px; color: var(--paper); background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.14); vertical-align: middle; }
+  .dawn .actions { justify-content: center; margin: 34px 0 18px; }
+  .dawn .btn.line { background: rgba(0,0,0,.3); }
+  .src { display: inline-flex; max-width: 100%; padding: 10px 18px; border-radius: 999px; background: rgba(0,0,0,.4); border: 1px solid rgba(255,255,255,.14); }
+  .src code { font-size: 14px; overflow-x: auto; white-space: nowrap; color: #d6d1c6; }
+  .dawn .small { margin: 22px auto 0; font-size: 15px; color: #e4dfd4; }
+  .dawn .small a { color: var(--sun); }
 
-  footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; }
-  footer .w { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  footer { padding: 40px 0 60px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--rule); text-align: center; position: relative; z-index: 2; background: var(--night); }
+  footer p { margin: 0 0 .7em; }
   footer a { color: var(--paper); }
   .toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 200%); background: var(--night); color: var(--sun); padding: 12px 18px; border-radius: 10px; font-weight: 700; transition: transform .25s; z-index: 10; }
   .toast.show { transform: translate(-50%, 0); }
@@ -411,25 +413,27 @@
   </div>
 </section>
 
-<section class="sec install" id="instalar">
+<section class="dawn" id="instalar">
+  <div class="sunrise" id="sunrise" aria-hidden="true"></div>
   <div class="w">
-    <h2>Pruébala esta noche.</h2>
-    <ol>
-      <li><p>Instala FlareStore en el iPhone. DawnTap se instala desde ahí, con tu propio certificado.</p></li>
-      <li><p>En FlareStore, ve a Fuentes y añade esta dirección. Así te llegan las versiones nuevas.</p>
-        <div class="src"><code id="src">https://hromabarr.github.io/dawntap-web/fuente.json</code><button type="button" data-copy="src">Copiar</button></div></li>
-      <li><p>Instala DawnTap, ábrelo en el reloj y pon tu primera alarma. Versión <b id="ver">1.0.15</b>.</p>
-        <a class="btn dark" href="DawnTap.ipa" download>Descargar el .ipa</a></li>
-    </ol>
-    <p class="small">¿La estás probando? En la <a href="pruebas.html">lista de pruebas</a> puedes ir marcando qué funciona y qué no.</p>
+    <img class="icon rv" src="icono.png" alt="Icono de DawnTap" width="120" height="120">
+    <h2 class="rv">Mañana, despierta<br><span>solo tú.</span></h2>
+    <p class="lead rv">Únete a la beta de DawnTap. <span class="badge">Beta <b id="ver">1.0.15</b></span></p>
+    <div class="actions">
+      <button class="btn sun" type="button" data-copy="src">Copiar fuente de FlareStore</button>
+      <a class="btn line" href="DawnTap.ipa" download>Descargar el .ipa</a>
+    </div>
+    <div class="src"><code id="src">https://hromabarr.github.io/dawntap-web/fuente.json</code></div>
+    <p class="small">En FlareStore: Fuentes → añadir → pega la dirección. iOS 26 y watchOS 26.<br>¿Nos ayudas a probarla? <a href="pruebas.html">Lista de pruebas de la beta →</a></p>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="w">
-    <span>DawnTap · Xilgar · <a href="pruebas.html">Pruebas de la beta</a></span>
-    <span>Apple Watch, iPhone y watchOS son marcas de Apple Inc. DawnTap no está afiliada a Apple.</span>
+    <p><b style="color:var(--paper)">DawnTap</b> · Despierta tú. No los demás. · <i>Wake yourself, not everyone else.</i></p>
+    <p>Beta · Xilgar · <a href="pruebas.html">Pruebas de la beta</a></p>
+    <p>Apple Watch, iPhone y watchOS son marcas de Apple Inc. DawnTap no está afiliada a Apple.</p>
   </div>
 </footer>
 
@@ -612,6 +616,14 @@
     });
     gsap.to('#notif', { y: -10, duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
     gsap.to('#widget', { y: -12, duration: 3.8, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.4 });
+  }
+
+  // ── Al final, el sol sube mientras bajas ──────────────────────────────────
+  if (!reduce) {
+    gsap.fromTo('#sunrise', { yPercent: 22, scale: .9 }, {
+      yPercent: 0, scale: 1, ease: 'none',
+      scrollTrigger: { trigger: '.dawn', start: 'top bottom', end: 'bottom bottom', scrub: .8 }
+    });
   }
 
   // ── Scroll suave: solo con ratón o trackpad, nunca con «reducir movimiento» ─
