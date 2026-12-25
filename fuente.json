@@ -16,10 +16,20 @@
       "tintColor": "#FFD52A",
       "category": "utilities",
       "screenshotURLs": [
+        "https://hromabarr.github.io/dawntap-web/capturas/iphone-inicio.png",
         "https://hromabarr.github.io/dawntap-web/capturas/reloj-ringing.png",
         "https://hromabarr.github.io/dawntap-web/capturas/reloj-home.png"
       ],
       "versions": [
+        {
+          "version": "1.0.11",
+          "buildVersion": "11",
+          "date": "2026-12-25",
+          "localizedDescription": "iPhone solo de alarmas: «¿va a sonar?», aviso de la noche, widget y Live Activity con «Parar». Aspecto del reloj.",
+          "downloadURL": "https://hromabarr.github.io/dawntap-web/DawnTap.ipa",
+          "size": 2657437,
+          "minOSVersion": "26.0"
+        },
         {
           "version": "1.0.7",
           "buildVersion": "7",
@@ -30,10 +40,10 @@
           "minOSVersion": "26.0"
         }
       ],
-      "version": "1.0.7",
+      "version": "1.0.11",
       "versionDate": "2026-12-25",
       "downloadURL": "https://hromabarr.github.io/dawntap-web/DawnTap.ipa",
-      "size": 3271029,
+      "size": 2657437,
       "appPermissions": {}
     }
   ],
