@@ -29,15 +29,6 @@
           "downloadURL": "https://hromabarr.github.io/dawntap-web/DawnTap.ipa",
           "size": 2657437,
           "minOSVersion": "26.0"
-        },
-        {
-          "version": "1.0.7",
-          "buildVersion": "7",
-          "date": "2026-12-25",
-          "localizedDescription": "Primera build de pruebas con la app del reloj.",
-          "downloadURL": "https://hromabarr.github.io/dawntap-web/DawnTap.ipa",
-          "size": 3271029,
-          "minOSVersion": "26.0"
         }
       ],
       "version": "1.0.11",
